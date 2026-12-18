@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fabric-activator": {
+      "type": "http",
+      "url": "https://api.fabric.microsoft.com/v1/mcp/workspaces/${user_config.workspace_id}/reflexes/${user_config.item_id}",
+      "headersHelper": "az account get-access-token --resource https://api.fabric.microsoft.com --query \"{Authorization: join(' ', ['Bearer', accessToken])}\" --output json --only-show-errors"
+    }
+  }
+}

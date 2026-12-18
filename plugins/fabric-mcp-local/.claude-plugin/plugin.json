@@ -1,0 +1,18 @@
+{
+  "name": "fabric-mcp-local",
+  "version": "1.0.0",
+  "description": "MCPs locais extras: Power BI Authoring (npx), Real-Time Intelligence (uvx) e Data Factory (dnx/.NET 10).",
+  "author": {
+    "name": "Luciano Borba",
+    "url": "https://linkedin.com/in/luhborba"
+  },
+  "repository": "https://github.com/luhborba/fabric-plug-and-play",
+  "license": "MIT",
+  "keywords": [
+    "fabric",
+    "mcp",
+    "power-bi",
+    "real-time-intelligence",
+    "data-factory"
+  ]
+}

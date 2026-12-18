@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "fabric-opsagent-configure": {
+      "type": "http",
+      "url": "https://api.fabric.microsoft.com/v1/mcp/workspaces/${user_config.workspace_id}/operationsAgents/${user_config.item_id}/configure",
+      "headersHelper": "az account get-access-token --resource https://api.fabric.microsoft.com --query \"{Authorization: join(' ', ['Bearer', accessToken])}\" --output json --only-show-errors"
+    },
+    "fabric-opsagent-query": {
+      "type": "http",
+      "url": "https://api.fabric.microsoft.com/v1/mcp/workspaces/${user_config.workspace_id}/operationsAgents/${user_config.item_id}/query",
+      "headersHelper": "az account get-access-token --resource https://api.fabric.microsoft.com --query \"{Authorization: join(' ', ['Bearer', accessToken])}\" --output json --only-show-errors"
+    }
+  }
+}

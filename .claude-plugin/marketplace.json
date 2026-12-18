@@ -1,0 +1,70 @@
+{
+  "name": "fabric-plug-and-play",
+  "owner": {
+    "name": "Luciano Borba",
+    "url": "https://linkedin.com/in/luhborba"
+  },
+  "metadata": {
+    "description": "Fabric + IA plug and play: todos os MCPs do Microsoft Fabric e as Fabric Skills no Claude Code.",
+    "version": "1.0.0"
+  },
+  "allowCrossMarketplaceDependenciesOn": [
+    "fabric-collection"
+  ],
+  "plugins": [
+    {
+      "name": "fabric-kit",
+      "source": "./plugins/fabric-kit",
+      "description": "Pacote completo: Fabric Skills oficiais + MCPs essenciais + /fabric-kit:fabric-check e /fabric-kit:fabric-demo.",
+      "version": "1.0.0",
+      "category": "data"
+    },
+    {
+      "name": "fabric-mcp-essenciais",
+      "source": "./plugins/fabric-mcp-essenciais",
+      "description": "MCPs do Fabric que funcionam sem configurar nada: Core (remoto), Fabric MCP local e Eventhouse KQL (global). Login via Azure CLI.",
+      "version": "1.0.0",
+      "category": "data"
+    },
+    {
+      "name": "fabric-mcp-local",
+      "source": "./plugins/fabric-mcp-local",
+      "description": "MCPs locais extras: Power BI Authoring (npx), Real-Time Intelligence (uvx) e Data Factory (dnx/.NET 10).",
+      "version": "1.0.0",
+      "category": "data",
+      "defaultEnabled": false
+    },
+    {
+      "name": "fabric-mcp-activator",
+      "source": "./plugins/fabric-mcp-activator",
+      "description": "MCP remoto do Activator (preview): regras de alerta por e-mail e Teams em um Activator específico.",
+      "version": "1.0.0",
+      "category": "data",
+      "defaultEnabled": false
+    },
+    {
+      "name": "fabric-mcp-operations-agent",
+      "source": "./plugins/fabric-mcp-operations-agent",
+      "description": "MCPs remotos do Operations agent (preview): configurar instruções e playbooks, e consultar o agente.",
+      "version": "1.0.0",
+      "category": "data",
+      "defaultEnabled": false
+    },
+    {
+      "name": "fabric-mcp-data-agent",
+      "source": "./plugins/fabric-mcp-data-agent",
+      "description": "Um Data agent publicado do Fabric como MCP: perguntas respondidas com os dados do agente.",
+      "version": "1.0.0",
+      "category": "data",
+      "defaultEnabled": false
+    },
+    {
+      "name": "fabric-mcp-ontology",
+      "source": "./plugins/fabric-mcp-ontology",
+      "description": "MCP remoto da Ontology (preview): entidades, relações e definições de negócio para a IA.",
+      "version": "1.0.0",
+      "category": "data",
+      "defaultEnabled": false
+    }
+  ]
+}

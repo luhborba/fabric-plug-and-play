@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "fabric-core": {
+      "type": "http",
+      "url": "https://api.fabric.microsoft.com/v1/mcp/core",
+      "headersHelper": "az account get-access-token --resource https://api.fabric.microsoft.com --query \"{Authorization: join(' ', ['Bearer', accessToken])}\" --output json --only-show-errors"
+    },
+    "fabric-local": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@microsoft/fabric-mcp@1.9.0",
+        "server",
+        "start",
+        "--mode",
+        "all"
+      ]
+    },
+    "fabric-eventhouse": {
+      "type": "http",
+      "url": "https://api.fabric.microsoft.com/v1/mcp/dataPlane/kqlEndpoint",
+      "headersHelper": "az account get-access-token --resource https://api.fabric.microsoft.com --query \"{Authorization: join(' ', ['Bearer', accessToken])}\" --output json --only-show-errors"
+    }
+  }
+}

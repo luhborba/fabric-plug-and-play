@@ -1,0 +1,30 @@
+{
+  "name": "fabric-mcp-data-agent",
+  "version": "1.0.0",
+  "description": "Um Data agent publicado do Fabric como MCP: perguntas respondidas com os dados do agente.",
+  "author": {
+    "name": "Luciano Borba",
+    "url": "https://linkedin.com/in/luhborba"
+  },
+  "repository": "https://github.com/luhborba/fabric-plug-and-play",
+  "license": "MIT",
+  "keywords": [
+    "fabric",
+    "mcp",
+    "data-agent"
+  ],
+  "userConfig": {
+    "workspace_id": {
+      "type": "string",
+      "title": "Workspace ID",
+      "description": "GUID do workspace. Na URL do item: app.fabric.microsoft.com/groups/<workspace-id>/dataagents/...",
+      "required": true
+    },
+    "item_id": {
+      "type": "string",
+      "title": "ID do Data agent",
+      "description": "GUID do Data agent, o último GUID na URL do item no Fabric.",
+      "required": true
+    }
+  }
+}

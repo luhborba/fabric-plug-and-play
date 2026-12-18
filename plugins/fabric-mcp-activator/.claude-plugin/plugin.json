@@ -1,0 +1,31 @@
+{
+  "name": "fabric-mcp-activator",
+  "version": "1.0.0",
+  "description": "MCP remoto do Activator (preview): regras de alerta por e-mail e Teams em um Activator específico.",
+  "author": {
+    "name": "Luciano Borba",
+    "url": "https://linkedin.com/in/luhborba"
+  },
+  "repository": "https://github.com/luhborba/fabric-plug-and-play",
+  "license": "MIT",
+  "keywords": [
+    "fabric",
+    "mcp",
+    "activator",
+    "alertas"
+  ],
+  "userConfig": {
+    "workspace_id": {
+      "type": "string",
+      "title": "Workspace ID",
+      "description": "GUID do workspace. Na URL do item: app.fabric.microsoft.com/groups/<workspace-id>/reflexes/...",
+      "required": true
+    },
+    "item_id": {
+      "type": "string",
+      "title": "ID do Activator",
+      "description": "GUID do Activator, o último GUID na URL do item no Fabric.",
+      "required": true
+    }
+  }
+}

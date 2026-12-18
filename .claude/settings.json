@@ -1,0 +1,19 @@
+{
+  "extraKnownMarketplaces": {
+    "fabric-collection": {
+      "source": {
+        "source": "github",
+        "repo": "microsoft/skills-for-fabric"
+      }
+    },
+    "fabric-plug-and-play": {
+      "source": {
+        "source": "github",
+        "repo": "luhborba/fabric-plug-and-play"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "fabric-kit@fabric-plug-and-play": true
+  }
+}

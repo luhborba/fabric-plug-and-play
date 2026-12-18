@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fabric-ontology": {
+      "type": "http",
+      "url": "https://api.fabric.microsoft.com/v1/mcp/dataPlane/workspaces/${user_config.workspace_id}/items/${user_config.item_id}/ontologyEndpoint",
+      "headersHelper": "az account get-access-token --resource https://api.fabric.microsoft.com --query \"{Authorization: join(' ', ['Bearer', accessToken])}\" --output json --only-show-errors"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "fabric-mcp-essenciais",
+  "version": "1.0.0",
+  "description": "MCPs do Fabric que funcionam sem configurar nada: Core (remoto), Fabric MCP local e Eventhouse KQL (global). Login via Azure CLI.",
+  "author": {
+    "name": "Luciano Borba",
+    "url": "https://linkedin.com/in/luhborba"
+  },
+  "repository": "https://github.com/luhborba/fabric-plug-and-play",
+  "license": "MIT",
+  "keywords": [
+    "fabric",
+    "mcp",
+    "core",
+    "onelake",
+    "kql"
+  ]
+}

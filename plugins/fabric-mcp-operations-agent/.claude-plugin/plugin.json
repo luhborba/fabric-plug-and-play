@@ -1,0 +1,30 @@
+{
+  "name": "fabric-mcp-operations-agent",
+  "version": "1.0.0",
+  "description": "MCPs remotos do Operations agent (preview): configurar instruções e playbooks, e consultar o agente.",
+  "author": {
+    "name": "Luciano Borba",
+    "url": "https://linkedin.com/in/luhborba"
+  },
+  "repository": "https://github.com/luhborba/fabric-plug-and-play",
+  "license": "MIT",
+  "keywords": [
+    "fabric",
+    "mcp",
+    "operations-agent"
+  ],
+  "userConfig": {
+    "workspace_id": {
+      "type": "string",
+      "title": "Workspace ID",
+      "description": "GUID do workspace. Na URL do item: app.fabric.microsoft.com/groups/<workspace-id>/operationsagents/...",
+      "required": true
+    },
+    "item_id": {
+      "type": "string",
+      "title": "ID do Operations agent",
+      "description": "GUID do Operations agent, o último GUID na URL do item no Fabric.",
+      "required": true
+    }
+  }
+}

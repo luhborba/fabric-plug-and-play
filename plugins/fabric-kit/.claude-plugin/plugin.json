@@ -1,0 +1,26 @@
+{
+  "name": "fabric-kit",
+  "displayName": "Fabric Plug and Play",
+  "version": "1.0.0",
+  "description": "Instala de uma vez as Fabric Skills oficiais da Microsoft e os MCPs essenciais do Fabric, com checagem de ambiente e roteiro de demo.",
+  "author": {
+    "name": "Luciano Borba",
+    "url": "https://linkedin.com/in/luhborba"
+  },
+  "repository": "https://github.com/luhborba/fabric-plug-and-play",
+  "license": "MIT",
+  "keywords": [
+    "fabric",
+    "microsoft-fabric",
+    "mcp",
+    "skills",
+    "plug-and-play"
+  ],
+  "dependencies": [
+    "fabric-mcp-essenciais",
+    {
+      "name": "fabric-skills",
+      "marketplace": "fabric-collection"
+    }
+  ]
+}

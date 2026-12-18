@@ -1,0 +1,31 @@
+{
+  "name": "fabric-mcp-ontology",
+  "version": "1.0.0",
+  "description": "MCP remoto da Ontology (preview): entidades, relações e definições de negócio para a IA.",
+  "author": {
+    "name": "Luciano Borba",
+    "url": "https://linkedin.com/in/luhborba"
+  },
+  "repository": "https://github.com/luhborba/fabric-plug-and-play",
+  "license": "MIT",
+  "keywords": [
+    "fabric",
+    "mcp",
+    "ontology",
+    "fabric-iq"
+  ],
+  "userConfig": {
+    "workspace_id": {
+      "type": "string",
+      "title": "Workspace ID",
+      "description": "GUID do workspace. Na URL do item: app.fabric.microsoft.com/groups/<workspace-id>/ontologies/...",
+      "required": true
+    },
+    "item_id": {
+      "type": "string",
+      "title": "ID do Ontology",
+      "description": "GUID do Ontology, o último GUID na URL do item no Fabric.",
+      "required": true
+    }
+  }
+}
