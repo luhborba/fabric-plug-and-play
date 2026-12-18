@@ -1,7 +1,7 @@
 {
   "name": "fabric-mcp-operations-agent",
-  "version": "1.0.0",
-  "description": "MCPs remotos do Operations agent (preview): configurar instruções e playbooks, e consultar o agente.",
+  "version": "1.1.0",
+  "description": "MCPs do Operations agent (preview). Precisa: az login, papel Contributor ou Admin no workspace, Workspace ID e ID do agente.",
   "author": {
     "name": "Luciano Borba",
     "url": "https://linkedin.com/in/luhborba"

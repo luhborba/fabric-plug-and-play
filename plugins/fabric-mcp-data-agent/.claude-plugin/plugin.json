@@ -1,7 +1,7 @@
 {
   "name": "fabric-mcp-data-agent",
-  "version": "1.0.0",
-  "description": "Um Data agent publicado do Fabric como MCP: perguntas respondidas com os dados do agente.",
+  "version": "1.1.0",
+  "description": "Data agent publicado como MCP. Precisa: az login, capacidade F2+ paga, agente publicado, Workspace ID e ID do agente.",
   "author": {
     "name": "Luciano Borba",
     "url": "https://linkedin.com/in/luhborba"

@@ -1,7 +1,7 @@
 {
   "name": "fabric-mcp-local",
-  "version": "1.0.0",
-  "description": "MCPs locais extras: Power BI Authoring (npx), Real-Time Intelligence (uvx) e Data Factory (dnx/.NET 10).",
+  "version": "1.1.0",
+  "description": "MCPs locais extras. Precisa: Node.js 18+ (Power BI Authoring, não roda no macOS), uv (Real-Time Intelligence) e .NET 10 (Data Factory).",
   "author": {
     "name": "Luciano Borba",
     "url": "https://linkedin.com/in/luhborba"

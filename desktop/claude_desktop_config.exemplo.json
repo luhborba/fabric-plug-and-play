@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "fabric-local": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@microsoft/fabric-mcp@1.9.0",
+        "server",
+        "start",
+        "--mode",
+        "all"
+      ]
+    },
+    "powerbi-authoring-local": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@microsoft/powerbi-modeling-mcp@1.0.1",
+        "--start"
+      ]
+    },
+    "fabric-rti-local": {
+      "command": "uvx",
+      "args": [
+        "microsoft-fabric-rti-mcp@0.6.2"
+      ]
+    },
+    "fabric-datafactory": {
+      "command": "dnx",
+      "args": [
+        "Microsoft.DataFactory.MCP",
+        "--yes"
+      ]
+    }
+  }
+}

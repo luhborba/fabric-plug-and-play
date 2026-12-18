@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Fabric + IA plug and play: todos os MCPs do Microsoft Fabric e as Fabric Skills no Claude Code.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "allowCrossMarketplaceDependenciesOn": [
     "fabric-collection"
@@ -22,47 +22,47 @@
     {
       "name": "fabric-mcp-essenciais",
       "source": "./plugins/fabric-mcp-essenciais",
-      "description": "MCPs do Fabric que funcionam sem configurar nada: Core (remoto), Fabric MCP local e Eventhouse KQL (global). Login via Azure CLI.",
-      "version": "1.0.0",
+      "description": "MCPs que funcionam sem informar IDs: Core (remoto), Fabric MCP local e Eventhouse KQL. Precisa: Azure CLI com az login e Node.js LTS.",
+      "version": "1.1.0",
       "category": "data"
     },
     {
       "name": "fabric-mcp-local",
       "source": "./plugins/fabric-mcp-local",
-      "description": "MCPs locais extras: Power BI Authoring (npx), Real-Time Intelligence (uvx) e Data Factory (dnx/.NET 10).",
-      "version": "1.0.0",
+      "description": "MCPs locais extras. Precisa: Node.js 18+ (Power BI Authoring, não roda no macOS), uv (Real-Time Intelligence) e .NET 10 (Data Factory).",
+      "version": "1.1.0",
       "category": "data",
       "defaultEnabled": false
     },
     {
       "name": "fabric-mcp-activator",
       "source": "./plugins/fabric-mcp-activator",
-      "description": "MCP remoto do Activator (preview): regras de alerta por e-mail e Teams em um Activator específico.",
-      "version": "1.0.0",
+      "description": "MCP do Activator (preview). Precisa: az login, item Activator, fonte de dados KQL, Workspace ID e ID do item.",
+      "version": "1.1.0",
       "category": "data",
       "defaultEnabled": false
     },
     {
       "name": "fabric-mcp-operations-agent",
       "source": "./plugins/fabric-mcp-operations-agent",
-      "description": "MCPs remotos do Operations agent (preview): configurar instruções e playbooks, e consultar o agente.",
-      "version": "1.0.0",
+      "description": "MCPs do Operations agent (preview). Precisa: az login, papel Contributor ou Admin no workspace, Workspace ID e ID do agente.",
+      "version": "1.1.0",
       "category": "data",
       "defaultEnabled": false
     },
     {
       "name": "fabric-mcp-data-agent",
       "source": "./plugins/fabric-mcp-data-agent",
-      "description": "Um Data agent publicado do Fabric como MCP: perguntas respondidas com os dados do agente.",
-      "version": "1.0.0",
+      "description": "Data agent publicado como MCP. Precisa: az login, capacidade F2+ paga, agente publicado, Workspace ID e ID do agente.",
+      "version": "1.1.0",
       "category": "data",
       "defaultEnabled": false
     },
     {
       "name": "fabric-mcp-ontology",
       "source": "./plugins/fabric-mcp-ontology",
-      "description": "MCP remoto da Ontology (preview): entidades, relações e definições de negócio para a IA.",
-      "version": "1.0.0",
+      "description": "MCP da Ontology (preview). Precisa: az login, capacidade F2+ paga, configurações de tenant da Ontology, Workspace ID e ID do item.",
+      "version": "1.1.0",
       "category": "data",
       "defaultEnabled": false
     }

@@ -1,7 +1,7 @@
 {
   "name": "fabric-mcp-essenciais",
-  "version": "1.0.0",
-  "description": "MCPs do Fabric que funcionam sem configurar nada: Core (remoto), Fabric MCP local e Eventhouse KQL (global). Login via Azure CLI.",
+  "version": "1.1.0",
+  "description": "MCPs que funcionam sem informar IDs: Core (remoto), Fabric MCP local e Eventhouse KQL. Precisa: Azure CLI com az login e Node.js LTS.",
   "author": {
     "name": "Luciano Borba",
     "url": "https://linkedin.com/in/luhborba"

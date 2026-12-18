@@ -1,7 +1,7 @@
 {
   "name": "fabric-mcp-activator",
-  "version": "1.0.0",
-  "description": "MCP remoto do Activator (preview): regras de alerta por e-mail e Teams em um Activator específico.",
+  "version": "1.1.0",
+  "description": "MCP do Activator (preview). Precisa: az login, item Activator, fonte de dados KQL, Workspace ID e ID do item.",
   "author": {
     "name": "Luciano Borba",
     "url": "https://linkedin.com/in/luhborba"

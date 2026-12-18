@@ -1,7 +1,7 @@
 {
   "name": "fabric-mcp-ontology",
-  "version": "1.0.0",
-  "description": "MCP remoto da Ontology (preview): entidades, relações e definições de negócio para a IA.",
+  "version": "1.1.0",
+  "description": "MCP da Ontology (preview). Precisa: az login, capacidade F2+ paga, configurações de tenant da Ontology, Workspace ID e ID do item.",
   "author": {
     "name": "Luciano Borba",
     "url": "https://linkedin.com/in/luhborba"

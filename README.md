@@ -16,10 +16,16 @@ A IA só enxerga o que o seu usuário já pode ver no Fabric. Nenhum token fica 
 
 ## Pré-requisitos
 
-- [Claude Code](https://code.claude.com)
+Para o pacote principal (`fabric-kit`):
+
+- [Claude Code](https://code.claude.com) no terminal, ou a aba **Code** do Claude Desktop
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) com login feito: `az login`
-- [Node.js](https://nodejs.org) 20 ou superior
-- Acesso a um workspace do Fabric (o [trial gratuito](https://learn.microsoft.com/fabric/fundamentals/fabric-trial) serve)
+- [Node.js](https://nodejs.org) LTS
+- Conta de trabalho ou escola (Microsoft Entra ID) com acesso a um workspace do Fabric. O [trial gratuito](https://learn.microsoft.com/fabric/fundamentals/fabric-trial) serve para os MCPs essenciais.
+
+Cada MCP opcional tem requisitos próprios: veja a coluna **O que precisa** na tabela abaixo.
+
+> **Usa o Claude Desktop (chat) ou o Claude no navegador?** Veja o [guia para Desktop e navegador](docs/guia-claude-desktop-e-web.md).
 
 ## Instalação (2 comandos)
 
@@ -37,42 +43,62 @@ O `fabric-kit` instala junto o `fabric-skills` (oficial) e o `fabric-mcp-essenci
 
 **Atalho:** clone este repositório e abra o Claude Code dentro da pasta. O arquivo `.claude/settings.json` já registra os dois marketplaces e oferece a instalação quando você confiar na pasta.
 
-## Os 13 MCPs
+## Os 13 MCPs e o que cada um precisa
 
-| # | MCP | Tipo | Status | Plugin |
-| --- | --- | --- | --- | --- |
-| 1 | Fabric Core | Remoto | Preview | `fabric-mcp-essenciais` |
-| 2 | Fabric MCP (local) | Local (npx) | GA | `fabric-mcp-essenciais` |
-| 3 | Eventhouse (KQL, endpoint global) | Remoto | Preview | `fabric-mcp-essenciais` |
-| 4 | Data Warehouse (T-SQL) | Remoto | Preview | `fabric-skills` (oficial) |
-| 5 | Fabric IQ (relatórios e DAX) | Remoto | GA | `fabric-skills` (oficial) |
-| 6 | Power BI Authoring (remoto) | Remoto | Preview | `fabric-skills` (oficial) |
-| 7 | Power BI Authoring (local) | Local (npx) | GA | `fabric-mcp-local` |
-| 8 | Real-Time Intelligence (local) | Local (uvx) | ver repositório | `fabric-mcp-local` |
-| 9 | Data Factory | Local (dnx, .NET 10) | ver repositório | `fabric-mcp-local` |
-| 10 | Activator | Remoto, por item | Preview | `fabric-mcp-activator` |
-| 11 | Operations agent | Remoto, por item | Preview | `fabric-mcp-operations-agent` |
-| 12 | Data agent como MCP | Remoto, por item | ver documentação | `fabric-mcp-data-agent` |
-| 13 | Ontology | Remoto, por item | Preview | `fabric-mcp-ontology` |
+Todos usam a sua conta e respeitam as suas permissões no Fabric. Os remotos precisam de `az login`.
 
-Detalhes, endpoints e fontes oficiais em [`docs/mcps.md`](docs/mcps.md).
+| # | MCP | Tipo | Status | O que precisa | Plugin |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Fabric Core | Remoto | Preview | Acesso a 1 workspace | `fabric-mcp-essenciais` |
+| 2 | Fabric MCP local | Local | GA (pacote) | Node.js LTS; `az login` só para OneLake e operações | `fabric-mcp-essenciais` |
+| 3 | Eventhouse (KQL) | Remoto | Preview | Eventhouse em capacidade Fabric; Copilot no Fabric ligado para ler schema | `fabric-mcp-essenciais` |
+| 4 | Data Warehouse (T-SQL) | Remoto | Preview | Warehouse ou SQL endpoint + permissões SQL | `fabric-skills` (oficial) |
+| 5 | Fabric IQ (relatórios e DAX) | Remoto | GA | Acesso a um relatório ou modelo; não precisa capacidade | `fabric-skills` (oficial) |
+| 6 | Power BI Authoring remoto | Remoto | Preview | Admin habilitar o endpoint MCP do Power BI; Write ou Build no modelo | `fabric-skills` (oficial) |
+| 7 | Power BI Authoring local | Local | GA | Node.js 18+; **não roda no macOS**; XMLA Read Write | `fabric-mcp-local` |
+| 8 | Real-Time Intelligence local | Local | Não informado | [uv](https://docs.astral.sh/uv/getting-started/installation/); Eventhouse ou cluster KQL | `fabric-mcp-local` |
+| 9 | Data Factory | Local | Não informado | [.NET 10](https://dotnet.microsoft.com/download); login pela ferramenta do MCP | `fabric-mcp-local` |
+| 10 | Activator | Remoto, por item | Preview | Item Activator + fonte KQL; Workspace ID e ID do item | `fabric-mcp-activator` |
+| 11 | Operations agent | Remoto, por item | Preview | Contributor ou Admin no workspace; IDs do agente | `fabric-mcp-operations-agent` |
+| 12 | Data agent | Remoto, por item | Não informado | **Capacidade F2+ paga**; agente publicado; IDs do agente | `fabric-mcp-data-agent` |
+| 13 | Ontology | Remoto, por item | Preview | **Capacidade F2+ paga**; configurações de tenant da Ontology; IDs do item | `fabric-mcp-ontology` |
+
+Detalhes de cada um (endpoints, nomes exatos das configurações de tenant, limites e links oficiais) em [`docs/mcps.md`](docs/mcps.md).
 
 ### Plugins opcionais
 
-Começam **desligados** para não carregar ferramentas que você não usa:
+Começam **desligados** para não carregar ferramentas que você não usa. Instale só o que tiver os requisitos:
 
 ```bash
-# MCPs locais extras (precisa de uv e .NET 10)
+# MCPs locais extras (7, 8 e 9)
+# Precisa: Node.js 18+ (Power BI, não roda no macOS), uv (Real-Time Intelligence) e .NET 10 (Data Factory).
+# Sem algum deles, só aquele MCP falha; os outros funcionam.
 claude plugin install fabric-mcp-local@fabric-plug-and-play
 
-# MCPs ligados a um item específico: pedem o Workspace ID e o ID do item na instalação
+# Activator (10). Precisa: item Activator com fonte KQL.
 claude plugin install fabric-mcp-activator@fabric-plug-and-play
+
+# Operations agent (11). Precisa: papel Contributor ou Admin no workspace.
 claude plugin install fabric-mcp-operations-agent@fabric-plug-and-play
+
+# Data agent (12). Precisa: capacidade F2+ paga e o agente publicado.
 claude plugin install fabric-mcp-data-agent@fabric-plug-and-play
+
+# Ontology (13). Precisa: capacidade F2+ paga e as configurações de tenant da Ontology.
 claude plugin install fabric-mcp-ontology@fabric-plug-and-play
 ```
 
-Os IDs estão na URL do item no Fabric: `app.fabric.microsoft.com/groups/<workspace-id>/<tipo>/<item-id>`. Para trocar depois, use `/config`.
+Os plugins 10 a 13 pedem o **Workspace ID** e o **ID do item** na instalação. Os IDs estão na URL do item no Fabric: `app.fabric.microsoft.com/groups/<workspace-id>/<tipo>/<item-id>`. Para trocar depois, use `/plugin configure <nome-do-plugin>@fabric-plug-and-play` no Claude Code.
+
+## Claude Desktop e navegador
+
+| Onde | Como usar |
+| --- | --- |
+| Claude Desktop, aba **Code** | Igual ao Claude Code: mesma instalação acima |
+| Claude Desktop, chat | MCPs locais pelo arquivo de configuração ([exemplo](desktop/claude_desktop_config.exemplo.json)) e skills por upload |
+| Claude no navegador | Skills por upload; MCPs locais não funcionam |
+
+Passo a passo, script para empacotar as skills e o caminho avançado dos MCPs remotos como conector personalizado: [docs/guia-claude-desktop-e-web.md](docs/guia-claude-desktop-e-web.md).
 
 ## Comandos do kit
 
