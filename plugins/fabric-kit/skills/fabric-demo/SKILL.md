@@ -18,7 +18,10 @@ Esta demo mostra a IA operando o Fabric de verdade, com o humano no controle. O 
 
 ## Passo a passo
 
-1. **Contexto**: confirme o workspace alvo (use `$ARGUMENTS` se vier preenchido). Liste os itens existentes com o `fabric-core` para mostrar que a IA está conectada ao tenant.
+1. **Contexto**: confirme o workspace alvo (use `$ARGUMENTS` se vier preenchido). Com o `fabric-core`, confira se ele existe:
+   - **Existe**: liste os itens para mostrar que a IA está conectada ao tenant.
+   - **Não existe**: ofereça criá-lo seguindo a skill `fabric-workspace` (workspace já atribuído a uma capacidade, com o "ok" do usuário) e depois continue daqui.
+   - **Existe sem capacidade**: avise que o Fabric não cria Lakehouse nele e ofereça criar outro workspace com a skill `fabric-workspace`.
 2. **Plano**: proponha a arquitetura medalhão:
    - `demo_bronze` (Lakehouse): dados brutos.
    - `demo_silver` (Lakehouse): dados limpos e tipados.

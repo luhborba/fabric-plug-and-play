@@ -107,6 +107,7 @@ Passo a passo, script para empacotar as skills e o caminho avançado dos MCPs re
 | Comando | O que faz |
 | --- | --- |
 | `/fabric-kit:fabric-check` | Checa Azure CLI, login, token (sem exibi-lo), Node e o status dos MCPs |
+| `/fabric-kit:fabric-workspace [nome]` | Cria um workspace já atribuído a uma capacidade, pelo MCP Core, com o seu "ok" antes |
 | `/fabric-kit:fabric-demo [workspace]` | Demo guiada: arquitetura medalhão criada pela IA, com o seu "ok" antes de cada passo |
 
 ## Problemas comuns

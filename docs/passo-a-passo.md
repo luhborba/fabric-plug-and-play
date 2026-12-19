@@ -3,7 +3,7 @@
 Ao final deste guia, você conversa com o Claude Code e ele lista, explica e cria itens no seu Microsoft Fabric, sempre pedindo a sua aprovação antes de criar algo.
 
 - **Tempo:** 20 a 30 minutos
-- **Precisa:** uma conta de trabalho ou escola com acesso ao Fabric. Conta pessoal (Outlook, Hotmail) não funciona.
+- **Precisa:** uma conta de trabalho ou escola com acesso ao Fabric (conta pessoal, como Outlook ou Hotmail, não funciona) e uma capacidade Fabric ou o trial gratuito.
 - **Sistema:** Windows, macOS ou Linux
 
 ---
@@ -20,17 +20,7 @@ Depois de instalar, **feche e abra o terminal** para os comandos serem reconheci
 
 ---
 
-## 2. Tenha um workspace com capacidade
-
-1. Acesse https://app.fabric.microsoft.com.
-2. Crie um workspace para testar, por exemplo `Meu Lab Fabric`.
-3. Em **Workspace settings > License info**, confirme que ele está em capacidade **Trial** ou **Fabric (F)**.
-
-Sem capacidade, o Fabric não cria Lakehouse. Se você não tem, ative o [trial gratuito do Fabric](https://learn.microsoft.com/fabric/fundamentals/fabric-trial).
-
----
-
-## 3. Faça login
+## 2. Faça login
 
 ```bash
 az login --allow-no-subscriptions
@@ -53,7 +43,7 @@ az account get-access-token --resource https://api.fabric.microsoft.com --query 
 
 ---
 
-## 4. Instale o kit
+## 3. Instale o kit
 
 ```bash
 claude plugin marketplace add microsoft/skills-for-fabric
@@ -68,7 +58,7 @@ Isso instala:
 
 ---
 
-## 5. Confira se está funcionando
+## 4. Confira se está funcionando
 
 Abra o Claude Code:
 
@@ -89,6 +79,22 @@ Procure `fabric-core`, `fabric-local` e `fabric-eventhouse`. Os três precisam a
 ```
 
 Ela confere login, token, Node e MCPs e diz o que falta. Os avisos de **uv** e **.NET** podem ser ignorados: eles só servem para os plugins opcionais.
+
+---
+
+## 5. Crie o workspace pela IA
+
+O MCP `fabric-core` cria o workspace e já o coloca numa capacidade. No Claude Code:
+
+```text
+/fabric-kit:fabric-workspace Meu Lab Fabric
+```
+
+1. A IA lista as capacidades que você pode usar e pergunta qual usar, se houver mais de uma.
+2. Ela mostra o plano (nome, capacidade, descrição) e **espera o seu ok**.
+3. Responda `ok, pode criar`. Ela cria, confere e devolve o link do workspace.
+
+**Se a IA disser que você não tem capacidade:** ative o trial gratuito no portal do Fabric (https://app.fabric.microsoft.com): clique na sua foto de perfil e depois em **Start trial**. É o único passo que não dá para fazer pela IA. Depois, rode o comando de novo.
 
 ---
 
@@ -151,7 +157,9 @@ Quanto de capacidade essa arquitetura consumiria para 10 GB de dados por dia? Us
 | Login funciona, mas o token do Fabric dá erro | Conta pessoal ou tenant errado | Use a conta de trabalho ou escola com `az login --tenant <tenant-id>` |
 | `fabric-core` não aparece em `/mcp` | Plugin não carregou | Saia com `/exit` e abra `claude` de novo. Se continuar, rode `claude plugin install fabric-kit@fabric-plug-and-play` outra vez |
 | `fabric-local` com erro | Node.js ausente ou antigo | Instale o Node.js LTS e reabra o terminal |
-| Erro ao criar Lakehouse | Workspace sem capacidade | Coloque o workspace em Trial ou F (passo 2) |
+| Erro ao criar Lakehouse | Workspace sem capacidade | Crie o workspace com `/fabric-kit:fabric-workspace` (passo 5) ou atribua a capacidade em **Workspace settings > License info** |
+| Sem permissão para criar workspace | O admin do Fabric restringiu a criação de workspaces | Peça ao admin para liberar o seu usuário ou para criar o workspace |
+| Sem permissão na capacidade | Você não é Contributor nem Admin da capacidade | Peça ao admin da capacidade, ou use o trial |
 | "Já existe um item com esse nome" | Você rodou a demo antes | Peça: `use o prefixo demo2_ em vez de demo_` |
 | Usa WSL ou container | O login do Windows não vale lá dentro | Rode `az login` dentro do WSL ou do container |
 

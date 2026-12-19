@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Fabric + IA plug and play: todos os MCPs do Microsoft Fabric e as Fabric Skills no Claude Code.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "allowCrossMarketplaceDependenciesOn": [
     "fabric-collection"
@@ -15,8 +15,8 @@
     {
       "name": "fabric-kit",
       "source": "./plugins/fabric-kit",
-      "description": "Pacote completo: Fabric Skills oficiais + MCPs essenciais + /fabric-kit:fabric-check e /fabric-kit:fabric-demo.",
-      "version": "1.0.0",
+      "description": "Pacote completo: Fabric Skills oficiais + MCPs essenciais + /fabric-kit:fabric-check, /fabric-kit:fabric-workspace e /fabric-kit:fabric-demo.",
+      "version": "1.2.0",
       "category": "data"
     },
     {

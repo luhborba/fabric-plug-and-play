@@ -1,8 +1,8 @@
 {
   "name": "fabric-kit",
   "displayName": "Fabric Plug and Play",
-  "version": "1.0.0",
-  "description": "Instala de uma vez as Fabric Skills oficiais da Microsoft e os MCPs essenciais do Fabric, com checagem de ambiente e roteiro de demo.",
+  "version": "1.2.0",
+  "description": "Instala de uma vez as Fabric Skills oficiais e os MCPs essenciais do Fabric, com checagem de ambiente, criação de workspace e demo guiada.",
   "author": {
     "name": "Luciano Borba",
     "url": "https://linkedin.com/in/luhborba"
