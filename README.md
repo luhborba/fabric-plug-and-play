@@ -4,7 +4,7 @@ Os **13 MCPs oficiais do Microsoft Fabric** e as **Fabric Skills** da Microsoft 
 
 > Feito para o Recife Data Saturday (6ª edição) por Luciano Borba.
 
-**Quer só fazer funcionar?** Siga o [passo a passo: do zero à demo funcionando](docs/passo-a-passo-demo.md).
+**Quer só fazer funcionar?** Siga o [passo a passo: do zero ao primeiro resultado](docs/passo-a-passo.md).
 
 ## Como funciona
 
